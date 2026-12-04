@@ -5,33 +5,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title>Checkout | Westmoor Saddlery</title>
-  <link rel="canonical" href="https://westmoorsad.netlify.app/checkout.html">
+  <link rel="canonical" href="https://www.westmoorsaddlery.com/checkout.html">
   <meta name="description" content="Secure checkout for Westmoor Saddlery. Free shipping on orders over $150.">
   <link rel="stylesheet" href="css/style.css">
   <style>
     .header { position: relative; background: #fff; box-shadow: 0 1px 8px rgba(0,0,0,0.06); padding: 14px 0; }
     .header .logo, .header .nav-links a, .header .nav-icons a, .header .mobile-menu-btn { color: var(--text); }
-    .checkout-grid { display: grid; grid-template-columns: 1fr 360px; gap: 32px; padding: 32px 0 60px; }
+    .co-steps { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 28px; font-size: 0.85rem; color: #777; }
+    .co-steps span { padding: 6px 12px; border-radius: 999px; background: #f4f1ea; }
+    .co-steps span.active { background: var(--gold, #b8860b); color: #fff; font-weight: 600; }
+    .co-title { font-size: 1.8rem; margin: 18px 0 0; }
+    .checkout-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 28px; align-items: start; padding: 20px 0 60px; }
     @media (max-width: 900px) { .checkout-grid { grid-template-columns: 1fr; } }
+    .co-side { position: sticky; top: 20px; }
+    @media (max-width: 900px) { .co-side { position: static; } }
     .co-card { background: #fff; border: 1px solid #e8e8e8; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .co-card h2 { font-size: 1.15rem; margin: 0 0 16px; }
-    .co-field { margin-bottom: 14px; }
+    .co-card h2 { font-size: 1.15rem; margin: 0 0 16px; display: flex; align-items: center; gap: 10px; }
+    .co-num { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--gold, #b8860b); color: #fff; font-size: 0.85rem; }
+    .co-field { margin-bottom: 14px; min-width: 0; }
     .co-field label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: #333; }
     .co-field input, .co-field select, .co-field textarea {
-      width: 100%; padding: 12px 14px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; box-sizing: border-box;
+      display: block; width: 100%; padding: 12px 14px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; font-family: inherit; box-sizing: border-box; background: #fff; color: #222;
     }
+    .co-field input:focus, .co-field select:focus, .co-field textarea:focus { outline: none; border-color: var(--gold, #b8860b); box-shadow: 0 0 0 3px rgba(184,134,11,0.15); }
+    .co-field .invalid { border-color: #c62828; background: #fff7f7; }
     .co-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    @media (max-width: 600px) { .co-row { grid-template-columns: 1fr; } }
+    .co-row-3 { grid-template-columns: 2fr 1fr 1fr; }
+    @media (max-width: 600px) { .co-row, .co-row-3 { grid-template-columns: 1fr; gap: 0; } }
     .summary-line { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f0f0f0; font-size: 0.95rem; }
     .summary-line.total { font-weight: 700; font-size: 1.15rem; border-bottom: none; padding-top: 12px; }
     .pay-btn {
-      display: block; width: 100%; text-align: center; padding: 14px 18px; border-radius: 8px;
-      font-weight: 600; font-size: 1rem; margin-top: 10px; border: none; cursor: pointer; text-decoration: none; box-sizing: border-box;
+      display: block; width: 100%; text-align: center; padding: 15px 18px; border-radius: 8px;
+      font-weight: 700; font-size: 1.05rem; margin-top: 14px; border: none; cursor: pointer; text-decoration: none; box-sizing: border-box;
     }
-    .pay-stripe { background: #635bff; color: #fff; }
-    .pay-paypal { background: #ffc439; color: #111; }
     .pay-order { background: var(--gold, #b8860b); color: #fff; }
-    .pay-btn:disabled, .pay-btn.disabled { opacity: 0.45; cursor: not-allowed; }
+    .pay-order:hover { filter: brightness(0.95); }
+    .pay-btn:disabled { opacity: 0.6; cursor: wait; }
+    .co-error { background: #fdecea; color: #8a1c1c; border: 1px solid #f5c2c0; border-radius: 8px; padding: 10px 12px; font-size: 0.9rem; margin-top: 12px; }
+    .hidden-field { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
     .hint { font-size: 0.8rem; color: #666; margin-top: 8px; line-height: 1.4; }
     .stock-ok { color: #1a7f37; font-size: 0.85rem; }
     .empty-msg { text-align: center; padding: 60px 20px; }
@@ -57,9 +68,11 @@
     <div class="container legit-inner">
       <span>Westmoor Saddlery · Abilene, TX 79602</span>
       <span class="dot">|</span>
-      <a href="tel:+12536607454">+1 (253) 660-7454</a>
+      <a href="tel:+12149030160">+1 (214) 903-0160</a>
       <span class="dot">|</span>
-      <a href="https://wa.me/12536607454" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <a href="sms:+12149030160">Text / SMS</a>
+      <span class="dot">|</span>
+      <a href="https://wa.me/12149030160" target="_blank" rel="noopener noreferrer">WhatsApp</a>
       <span class="dot">|</span>
       <span>Mon–Fri 9am–5pm CT</span>
     </div>
@@ -83,35 +96,44 @@
   </header>
 
   <div class="container" id="checkoutRoot">
+    <div class="co-steps" aria-hidden="true">
+      <span class="active">1. Your details</span><span>2. We confirm</span><span>3. Pay &amp; ship</span>
+    </div>
+
     <div class="empty-msg" id="emptyCheckout" style="display:none">
       <h1>Your cart is empty</h1>
       <p><a href="shop.html" class="btn btn-gold">Browse products</a></p>
     </div>
 
-    <form id="checkoutForm" name="order" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/order-success.html">
+    <form id="checkoutForm" name="order" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/order-success" novalidate>
       <input type="hidden" name="form-name" value="order">
-      <input type="hidden" name="bot-field">
+      <input type="hidden" name="subject" value="New order from %{siteName} (%{submissionId})">
+      <p class="hidden-field"><label>Don’t fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
       <input type="hidden" name="order_items" id="orderItemsField">
       <input type="hidden" name="order_subtotal" id="orderSubtotalField">
       <input type="hidden" name="order_shipping" id="orderShippingField">
       <input type="hidden" name="order_total" id="orderTotalField">
 
+      <h1 class="co-title">Checkout</h1>
+
       <div class="checkout-grid">
-        <div>
+        <div class="co-main">
           <div class="co-card">
-            <h2>Contact</h2>
-            <div class="co-field">
-              <label for="email">Email *</label>
-              <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@example.com">
-            </div>
-            <div class="co-field">
-              <label for="phone">Phone *</label>
-              <input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="(555) 555-5555">
+            <h2><span class="co-num">1</span> Contact</h2>
+            <div class="co-row">
+              <div class="co-field">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@example.com">
+              </div>
+              <div class="co-field">
+                <label for="phone">Phone / WhatsApp *</label>
+                <input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="(555) 555-5555">
+              </div>
             </div>
           </div>
 
           <div class="co-card">
-            <h2>Shipping address</h2>
+            <h2><span class="co-num">2</span> Shipping address</h2>
             <div class="co-row">
               <div class="co-field">
                 <label for="firstName">First name *</label>
@@ -123,84 +145,89 @@
               </div>
             </div>
             <div class="co-field">
-              <label for="address1">Address *</label>
+              <label for="address1">Street address *</label>
               <input type="text" id="address1" name="address1" required autocomplete="address-line1">
             </div>
             <div class="co-field">
-              <label for="address2">Apartment, suite, etc.</label>
+              <label for="address2">Apartment, suite, etc. (optional)</label>
               <input type="text" id="address2" name="address2" autocomplete="address-line2">
             </div>
-            <div class="co-row">
+            <div class="co-row co-row-3">
               <div class="co-field">
                 <label for="city">City *</label>
                 <input type="text" id="city" name="city" required autocomplete="address-level2">
               </div>
               <div class="co-field">
-                <label for="state">State *</label>
-                <input type="text" id="state" name="state" required autocomplete="address-level1" placeholder="IN">
+                <label for="state">State / Province *</label>
+                <input type="text" id="state" name="state" required autocomplete="address-level1" placeholder="TX">
               </div>
-            </div>
-            <div class="co-row">
               <div class="co-field">
-                <label for="zip">ZIP *</label>
+                <label for="zip">ZIP / Postal code *</label>
                 <input type="text" id="zip" name="zip" required autocomplete="postal-code">
-              </div>
-              <div class="co-field">
-                <label for="country">Country *</label>
-                <select id="country" name="country" required>
-                  <option value="United States" selected>United States</option>
-                  <option value="Canada">Canada</option>
-                  <option value="Other">Other</option>
-                </select>
               </div>
             </div>
             <div class="co-field">
-              <label for="notes">Order notes</label>
-              <textarea id="notes" name="notes" rows="3" placeholder="Seat size, fit questions, delivery notes…"></textarea>
+              <label for="country">Country *</label>
+              <select id="country" name="country" required autocomplete="country-name">
+                <option value="United States" selected>United States</option>
+                <option value="Canada">Canada</option>
+                <option value="Other">Other</option>
+              </select>
             </div>
           </div>
 
           <div class="co-card">
-            <h2>Payment</h2>
-            <p class="hint" style="margin-top:0">Submit your order first so we receive your details. Then pay securely with card or PayPal. We ship after payment is confirmed.</p>
-            <button type="submit" class="pay-btn pay-order" id="submitOrderBtn">1. Place order (save details)</button>
-            <a class="pay-btn pay-stripe disabled" id="stripeBtn" href="#" target="_blank" rel="noopener">2. Pay with card (Stripe)</a>
-            <a class="pay-btn pay-paypal disabled" id="paypalBtn" href="#" target="_blank" rel="noopener">2. Pay with PayPal</a>
-            <p class="hint" id="payHint">After you create Stripe / PayPal accounts, add your payment links in <code>js/config.js</code> and redeploy. Until then, place the order and we will email you a payment link.</p>
+            <h2><span class="co-num">3</span> Order notes</h2>
+            <div class="co-field">
+              <label for="notes">Anything we should know? (optional)</label>
+              <textarea id="notes" name="notes" rows="3" placeholder="Seat size, fit questions, delivery notes…"></textarea>
+            </div>
+            <div class="co-field">
+              <label for="contactPref">Preferred way to reach you</label>
+              <select id="contactPref" name="contact_preference">
+                <option value="Email">Email</option>
+                <option value="Phone call">Phone call</option>
+                <option value="SMS / Text">SMS / Text</option>
+                <option value="WhatsApp">WhatsApp</option>
+              </select>
+            </div>
           </div>
         </div>
 
-        <div>
-          <div class="co-card" style="position:sticky;top:20px">
+        <aside class="co-side">
+          <div class="co-card co-summary">
             <h2>Order summary</h2>
             <div class="cart-mini" id="summaryItems"></div>
             <div class="summary-line"><span>Subtotal</span><span id="sumSubtotal">$0</span></div>
             <div class="summary-line"><span>Shipping</span><span id="sumShipping">—</span></div>
             <div class="summary-line total"><span>Total</span><span id="sumTotal">$0</span></div>
             <p class="hint">Free shipping on orders over $<span id="freeMinLabel">150</span> (contiguous US).</p>
+
+            <div class="co-error" id="orderError" role="alert" hidden></div>
+            <button type="submit" class="pay-btn pay-order" id="submitOrderBtn">Place order</button>
+            <p class="hint">You won’t be charged now. We confirm availability first, then send a secure payment link by email, SMS or WhatsApp.</p>
             <p class="stock-ok">✓ Items reserved when order is placed (subject to availability)</p>
             <p class="hint"><a href="shipping-returns.html">Shipping &amp; returns</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
           </div>
-        </div>
+        </aside>
       </div>
     </form>
   </div>
 
-  
-
-  
   <script src="js/config.js"></script>
   <script src="js/script.js" defer></script>
   <script>
     function money(n) {
       return '$' + Number(n).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+    }
     function shippingFor(subtotal) {
       const cfg = window.WESTMOOR_CONFIG || {};
       const min = cfg.freeShippingMin != null ? cfg.freeShippingMin : 150;
       const flat = cfg.flatShippingUnderMin != null ? cfg.flatShippingUnderMin : 15;
-      if (subtotal >= min) return 0;
-      return flat;
+      return subtotal >= min ? 0 : flat;
     }
     function renderCheckout() {
       const items = Cart.get();
@@ -209,7 +236,7 @@
       if (!items.length) {
         empty.style.display = 'block';
         form.style.display = 'none';
-        return;
+        return false;
       }
       empty.style.display = 'none';
       form.style.display = 'block';
@@ -219,53 +246,74 @@
       const total = sub + ship;
       const cfg = window.WESTMOOR_CONFIG || {};
 
-      document.getElementById('summaryItems').innerHTML = items.map(i =>
-        '<div><span>' + i.qty + ' × ' + i.name + '</span><span>' + money(i.price * i.qty) + '</span></div>'
-      ).join('');
+      document.getElementById('summaryItems').innerHTML = items.map(function(i) {
+        return '<div><span>' + i.qty + ' × ' + escapeHtml(i.name) + '</span><span>' + money(i.price * i.qty) + '</span></div>';
+      }).join('');
       document.getElementById('sumSubtotal').textContent = money(sub);
       document.getElementById('sumShipping').textContent = ship === 0 ? 'FREE' : money(ship);
       document.getElementById('sumTotal').textContent = money(total);
       document.getElementById('freeMinLabel').textContent = cfg.freeShippingMin || 150;
 
-      document.getElementById('orderItemsField').value = items.map(i => i.qty + 'x ' + i.name + ' @ ' + i.price).join(' | ');
+      document.getElementById('orderItemsField').value = items.map(function(i) { return i.qty + 'x ' + i.name + ' @ $' + i.price; }).join(' | ');
       document.getElementById('orderSubtotalField').value = sub.toFixed(2);
       document.getElementById('orderShippingField').value = ship.toFixed(2);
       document.getElementById('orderTotalField').value = total.toFixed(2);
-
-      const stripeBtn = document.getElementById('stripeBtn');
-      const paypalBtn = document.getElementById('paypalBtn');
-      if (cfg.stripePaymentLink) {
-        stripeBtn.href = cfg.stripePaymentLink;
-        stripeBtn.classList.remove('disabled');
-      } else {
-        stripeBtn.href = '#';
-        stripeBtn.classList.add('disabled');
-        stripeBtn.onclick = function(e) { e.preventDefault(); alert('Stripe is not connected yet. Place your order — we will email a secure payment link. To connect: create a Stripe Payment Link and paste it in js/config.js (stripePaymentLink).'); };
-      }
-      if (cfg.paypalLink) {
-        paypalBtn.href = cfg.paypalLink;
-        paypalBtn.classList.remove('disabled');
-      } else {
-        paypalBtn.href = '#';
-        paypalBtn.classList.add('disabled');
-        paypalBtn.onclick = function(e) { e.preventDefault(); alert('PayPal is not connected yet. Place your order — we will email payment instructions. To connect: add your PayPal.Me or business link in js/config.js (paypalLink).'); };
-      }
+      return true;
     }
 
     document.addEventListener('DOMContentLoaded', function() {
       renderCheckout();
       const form = document.getElementById('checkoutForm');
-      if (form) {
-        form.addEventListener('submit', function() {
-          // Let Netlify Forms capture; also stash for success page
+      const btn = document.getElementById('submitOrderBtn');
+      const errBox = document.getElementById('orderError');
+      if (!form) return;
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        errBox.hidden = true;
+
+        // Re-read the cart in case it changed in another tab
+        if (!renderCheckout()) return;
+
+        // Validate required fields and highlight the first problem
+        const invalid = Array.prototype.filter.call(form.querySelectorAll('[required]'), function(el) {
+          const bad = !el.checkValidity();
+          el.classList.toggle('invalid', bad);
+          return bad;
+        });
+        if (invalid.length) {
+          errBox.textContent = 'Please fill in all required fields (marked *) with valid details.';
+          errBox.hidden = false;
+          invalid[0].focus();
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = 'Placing order…';
+
+        fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(new FormData(form)).toString()
+        }).then(function(res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
           try {
             sessionStorage.setItem('westmoor_last_order_total', document.getElementById('orderTotalField').value);
             sessionStorage.setItem('westmoor_last_order_items', document.getElementById('orderItemsField').value);
-          } catch (e) {}
-          // Clear cart after short delay so form can post
-          setTimeout(function() { Cart.clear(); }, 500);
+          } catch (err) {}
+          Cart.clear();
+          window.location.href = '/order-success';
+        }).catch(function() {
+          btn.disabled = false;
+          btn.textContent = 'Place order';
+          errBox.innerHTML = 'Sorry, we couldn’t send your order. Please try again, or call / text / WhatsApp us at <a href="tel:+12149030160">+1 (214) 903-0160</a>.';
+          errBox.hidden = false;
         });
-      }
+      });
+
+      form.addEventListener('input', function(e) {
+        if (e.target.classList.contains('invalid') && e.target.checkValidity()) e.target.classList.remove('invalid');
+      });
     });
   </script>
 
@@ -302,13 +350,13 @@
       <span><strong>Free shipping</strong> over $150</span>
       <span><strong>Expert</strong> saddle fit guidance</span>
       <span><strong>Secure</strong> checkout when you order</span>
-      <span><strong>WhatsApp</strong> +1 (253) 660-7454</span>
+      <span><strong>Call · Text · WhatsApp</strong> +1 (214) 903-0160</span>
     </div>
   </div>
 
   <div class="policy-callout container" style="max-width:700px;margin:20px auto">
     <h3>Order notification</h3>
-    <p>Submit your order details and we will confirm by phone or WhatsApp at <strong>+1 (253) 660-7454</strong>. You will not be charged until we confirm availability.</p>
+    <p>Submit your order details and we will confirm by phone or WhatsApp at <strong>+1 (214) 903-0160</strong>. You will not be charged until we confirm availability.</p>
   </div>
 <footer class="footer">
     <div class="container">
@@ -333,11 +381,12 @@
           <h4>Contact</h4>
           <p style="color:#ccc;font-size:14px;line-height:1.6;margin:0">Westmoor Saddlery<br>1202 South Treadaway Boulevard<br>Abilene, TX 79602</p>
           <p class="wa-phone-row">
-            <a href="https://wa.me/12536607454" target="_blank" rel="noopener noreferrer" class="whatsapp-btn" aria-label="Chat on WhatsApp">
+            <a href="https://wa.me/12149030160" target="_blank" rel="noopener noreferrer" class="whatsapp-btn" aria-label="Chat on WhatsApp">
               <svg class="wa-icon" width="28" height="28" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
               <span>WhatsApp</span>
             </a>
-            <a href="tel:+12536607454" class="phone-link">+1 (253) 660-7454</a>
+            <a href="tel:+12149030160" class="phone-link">+1 (214) 903-0160</a>
+            <a href="sms:+12149030160" class="phone-link">Text / SMS</a>
           </p>
         </div>
       </div>
@@ -363,7 +412,7 @@
   </footer>
 
 
-  <a class="float-wa" href="https://wa.me/12536607454?text=Hi%20I%27m%20interested%20in%20a%20product%20on%20your%20website" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+  <a class="float-wa" href="https://wa.me/12149030160?text=Hi%20I%27m%20interested%20in%20a%20product%20on%20your%20website" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
     <span>Chat with us</span>
   </a>
