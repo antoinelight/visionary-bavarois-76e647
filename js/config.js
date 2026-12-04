@@ -23,7 +23,7 @@ window.WESTMOOR_CONFIG = {
   orderNotifyEmail: "support@westmoorsad.netlify.app",
 
   // Business phone (optional)
-  phone: "+1 (253) 660-7454",
+  phone: "+1 (214) 903-0160",
 
   // Store display name
   storeName: "Westmoor Saddlery",

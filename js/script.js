@@ -1883,7 +1883,7 @@ function enhanceShopEmpty(){
       if (!grid.nextElementSibling || !grid.nextElementSibling.classList.contains('shop-empty')){
         const d = document.createElement('div');
         d.className = 'shop-empty';
-        d.innerHTML = '<p>No products match these filters.</p><p><a href="shop.html">View all products</a> · <a href="https://wa.me/12536607454" target="_blank" rel="noopener">Ask us on WhatsApp</a></p>';
+        d.innerHTML = '<p>No products match these filters.</p><p><a href="shop.html">View all products</a> · <a href="https://wa.me/12149030160" target="_blank" rel="noopener">Ask us on WhatsApp</a></p>';
         grid.parentNode.insertBefore(d, grid.nextSibling);
       }
     } else {
